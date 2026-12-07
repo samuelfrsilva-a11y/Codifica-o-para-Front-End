@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metalúrgica Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container linha">
+            <div class="marca">
+                <span class="icone">
+                    <img src="logo.png" alt="" width="48" height="48">
+                </span>
+                <div>
+                    <h1>Metalúrgica Digital</h1>
+                    <p>Planta Industrial • Células Robotizadas &amp; Estamparia</p>
+                </div>
+            </div>
+            <div class="controles">
+                <div class="modos" role="group" aria-label="Modo de visualização">
+                    <button type="button" id="tecnico" aria-pressed="true">Modo Técnico (Tablet)</button>
+                    <button type="button" id="engenheiro" aria-pressed="false">Modo Engenheiro (Gestão)</button>
+                </div>
+                <div class="turno">
+                    <strong>Turno 02 · 19:30</strong>
+                    <p>IHM v2.4 · <span>● IoT Online</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="barra-menu">
+        <div class="container menu">
+            <nav aria-label="Menu principal">
+                <a href="#monitor">1. Monitoramento &amp; Alertas</a>
+                <a href="#ativos">2. Detalhe do Robô / Ativo</a>
+                <a href="#ordens">3. Ordem de Serviço (OS)</a>
+                <a href="#mural">4. Comunicados &amp; Decisões</a>
+            </nav>
+            <p class="restrito">Dados Restritos da Planta</p>
+        </div>
+    </div>
+
+    <main class="container pagina">
+        <section id="monitor">
+            <p class="nota">Telemetria via sensores IoT · Simulação</p>
+            <h2>Monitoramento da Linha de Produção</h2>
+            <div class="visao">
+                <p id="visao"><strong>Visão: Técnico de Manutenção (Tablet Chão de Fábrica)</strong></p>
+                <p id="resumo">Controles ampliados para toque, alertas críticos em destaque e acesso direto à Ordem de Serviço.</p>
+            </div>
+
+            <div class="alerta">
+                <div>
+                    <div class="aviso-topo">
+                        <span class="chamada">Ação imediata necessária</span>
+                        <strong>2 equipamentos em falha crítica</strong>
+                    </div>
+                    <h3>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h3>
+                    <p>Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
+                </div>
+                <div class="acoes">
+                    <a href="#ativo-r-01" id="inspecionar">Inspecionar Robô</a>
+                    <a href="#ordens" id="os-urgente">Abrir OS Urgente</a>
+                </div>
+            </div>
+
+            <div class="indicadores">
+                <div class="indicador oee">
+                    <h3>OEE Global da Planta</h3>
+                    <p><strong>78,4%</strong> <span>Meta: 85%</span></p>
+                    <p>Eficiência Global dos Equipamentos no turno</p>
+                </div>
+                <div class="indicador normal">
+                    <h3>Ativos em Operação (OK)</h3>
+                    <p><strong>2</strong> <span>de 6 ativos</span></p>
+                    <p>Parâmetros nominais de corrente e vibração</p>
+                </div>
+                <div class="indicador preventivo">
+                    <h3>Alerta Preditivo (Atenção)</h3>
+                    <p><strong>2</strong> <span>Monitorar</span></p>
+                    <p>Desvio de temperatura ou ciclo próximo à revisão</p>
+                </div>
+                <div class="indicador critico">
+                    <h3>Parada / Falha Crítica</h3>
+                    <p><strong>2</strong> <span>Crítico</span></p>
+                    <p>Equipamentos bloqueados aguardando OS</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ativos">
+            <h2>Equipamentos da linha</h2>
+            <form id="filtros">
+                <div class="campos">
+                    <label>Buscar Ativo / Código IoT
+                        <input type="search" id="busca" placeholder="Ex.: R-01, KUKA, Solda, Prensa...">
+                    </label>
+                    <label>Setor da Planta
+                        <select id="setor">
+                            <option value="">Todos os Setores (4)</option>
+                            <option>Solda Ponto</option>
+                            <option>Solda MIG</option>
+                            <option>Estamparia</option>
+                            <option>Pintura</option>
+                        </select>
+                    </label>
+                    <label>Estado
+                        <select id="estado">
+                            <option value="">Todos</option>
+                            <option value="OK">OK (Normal)</option>
+                            <option>Atenção</option>
+                            <option value="Falha">Falha Crítica</option>
+                        </select>
+                    </label>
+                    <button type="reset">Limpar Filtros</button>
+                </div>
+            </form>
+            <p id="sem-resultado" role="status" hidden>Nenhum equipamento corresponde aos filtros.</p>
+            <div class="grade">
+                <article class="equipamento" id="ativo-r-01">
+                    <div class="linha">
+                        <strong class="codigo">R-01</strong>
+                        <span class="situacao falha">Falha</span>
+                    </div>
+                    <h3>Robô Solda Ponto KUKA KR-210</h3>
+                    <p class="setor">Setor: Solda Ponto</p>
+                    <p>Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>94°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>61,5%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>4,2</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+
+                <article class="equipamento" id="ativo-r-02">
+                    <div class="linha">
+                        <strong class="codigo">R-02</strong>
+                        <span class="situacao atencao">Atenção</span>
+                    </div>
+                    <h3>Robô Solda MIG ABB IRB-2600</h3>
+                    <p class="setor">Setor: Solda MIG</p>
+                    <p>Oscilação na vazão do gás de proteção e proximidade do limite térmico (78°C).</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>76°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>83%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>3,1</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+
+                <article class="equipamento" id="ativo-p-04">
+                    <div class="linha">
+                        <strong class="codigo">P-04</strong>
+                        <span class="situacao falha">Falha</span>
+                    </div>
+                    <h3>Prensa Hidráulica Schuler 800T</h3>
+                    <p class="setor">Setor: Estamparia</p>
+                    <p>Queda abrupta de pressão no circuito hidráulico secundário e vibração elevada.</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>88°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>54%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>6,8</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+
+                <article class="equipamento" id="ativo-r-05">
+                    <div class="linha">
+                        <strong class="codigo">R-05</strong>
+                        <span class="situacao ok">OK</span>
+                    </div>
+                    <h3>Robô Solda Ponto FANUC R-2000iC</h3>
+                    <p class="setor">Setor: Solda Ponto</p>
+                    <p>Operando dentro dos parâmetros ideais.</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>58°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>94,8%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>1,4</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+
+                <article class="equipamento" id="ativo-pt-02">
+                    <div class="linha">
+                        <strong class="codigo">PT-02</strong>
+                        <span class="situacao ok">OK</span>
+                    </div>
+                    <h3>Cabine de Pintura Eletrostática Dürr</h3>
+                    <p class="setor">Setor: Pintura</p>
+                    <p>Pressão positiva da cabine e exaustão estabilizadas.</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>26°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>91,5%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>0,9</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+
+                <article class="equipamento" id="ativo-r-08">
+                    <div class="linha">
+                        <strong class="codigo">R-08</strong>
+                        <span class="situacao atencao">Atenção</span>
+                    </div>
+                    <h3>Robô Solda MIG Yaskawa Motoman</h3>
+                    <p class="setor">Setor: Solda MIG</p>
+                    <p>Contador atingiu 98,8% da vida útil preventiva do redutor do eixo 3.</p>
+                    <div class="acoes-card">
+                        <details>
+                            <summary>Detalhes</summary>
+                            <div class="medicoes">
+                                <div>
+                                    <p>Temp.</p>
+                                    <strong>71°C</strong>
+                                </div>
+                                <div>
+                                    <p>OEE</p>
+                                    <strong>85,4%</strong>
+                                </div>
+                                <div>
+                                    <p>Vibração</p>
+                                    <strong>2,7</strong>
+                                </div>
+                            </div>
+                        </details>
+                        <a class="abrir-os" href="#ordens">Abrir OS</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="ordens" class="quadro">
+            <h2>Ordem de Serviço (OS)</h2>
+            <form id="form-os">
+                <label for="ativo-os">Equipamento</label>
+                <select id="ativo-os">
+                        <option>R-01</option>
+                        <option>R-02</option>
+                        <option>P-04</option>
+                        <option>R-05</option>
+                        <option>PT-02</option>
+                        <option>R-08</option>
+                </select>
+                <label for="pedido">Descrição da solicitação</label>
+                <textarea id="pedido" rows="2" required></textarea>
+                <button type="submit">Registrar OS</button>
+            </form>
+            <p id="retorno" role="status"></p>
+            <ul id="lista-os"></ul>
+        </section>
+
+        <section id="mural" class="quadro">
+            <h2>Comunicados &amp; Decisões</h2>
+            <p>Nenhum comunicado cadastrado.</p>
+        </section>
+    </main>
+</body>
+</html>
